@@ -377,7 +377,6 @@ antiAlias	Sharp	锐利
 	Change to Right-to-Left Layout	更改为由右至左版面配置
 	Changed since the last Refresh.	自上次刷新后已更改
 	Changes allowed:	允许的更改：
-	Changes made since it was last saved will be lost.	自上次存储后所做的更改将会丢失。
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	更改这些设置会改变栅格效果在导出、拼合或扩展时的外观。
 	Channel	色版
 	Character	字符
@@ -3409,7 +3408,6 @@ digits	Malayalam	马拉雅拉姆数字
 	Reverse Path Direction On	开启反转路径方向
 	Reverse Spine	反转脊线
 	Revert	恢复
-	Revert to the saved version of “{name}”?	要恢复为“{name}”已存储的版本吗？
 	Replace “{name}”, the file this document was opened from?	要替换“{name}”（打开此文档的源文件）吗？
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	打开时略去了 VectorCraft 尚无法读取的内容（{what}），替换该文件会永久丢失这些内容。要保留它们，请以其他名称存储。
 	“{name}” already exists. Replace it?	“{name}”已存在。要替换它吗？

@@ -7342,7 +7342,6 @@ font-technology	Variable	Variable
 	Sans Serif / Gothic	Sans serif / gotisk
 	Script / Brush	Script / pensel
 	Serif / Mincho	Serif / Mincho
-	Changes made since it was last saved will be lost.	Ændringer, der er foretaget, siden den sidst blev gemt, går tabt.
 	Can't open “{name}”.	Kan ikke åbne »{name}«.
 	Can't save “{name}”.	Kan ikke gemme »{name}«.
 	Can't export “{name}”.	Kan ikke eksportere »{name}«.
@@ -7351,7 +7350,6 @@ font-technology	Variable	Variable
 	Exporting {}	Eksporterer {}
 	Imported {what}: {}	Importerede {what}: {}
 	Installed plug-in {}	Installerede plug-in'en {}
-	Revert to the saved version of “{name}”?	Gendan den gemte version af »{name}«?
 	Replace “{name}”, the file this document was opened from?	Erstat »{name}«, den fil, dette dokument blev åbnet fra?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Da den blev åbnet, blev det udeladt, som VectorCraft ikke kan læse endnu ({what}), så hvis du erstatter den, går det tabt for altid. Gem under et andet navn for at beholde det.
 	Saved {path}	Gemte {path}

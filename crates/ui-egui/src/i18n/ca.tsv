@@ -686,7 +686,6 @@ arrowhead	Target	Diana
 	Change to Right-to-Left Layout	Canvia a disposició de dreta a esquerra
 	Changed since the last Refresh.	S’ha modificat des de l’última actualització.
 	Changes allowed:	Canvis permesos:
-	Changes made since it was last saved will be lost.	Els canvis fets des de l’últim desament es perdran.
 	Changes the reference app's preferences	Canvia les preferències de l’aplicació de referència
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Canviar aquests paràmetres altera l’aspecte dels efectes de ràster en exportar, aplanar o expandir.
 	Channel	Canal
@@ -4275,7 +4274,6 @@ digits	Malayalam	Malaiàlam
 	Reverse Traps	Inverteix les trampes
 	Reverse Triangle	Inverteix el triangle
 	Revert	Reverteix
-	Revert to the saved version of “{name}”?	Voleu revertir a la versió desada de “{name}”?
 	Revolve angle	Angle de revolució
 	Revolve…	Revoluciona…
 	RGB	RGB

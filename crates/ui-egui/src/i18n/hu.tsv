@@ -585,7 +585,6 @@ arrowhead	Target	Céltábla
 	Change to Right-to-Left Layout	Váltás jobbról balra elrendezésre
 	Changed since the last Refresh.	A legutóbbi frissítés óta módosult.
 	Changes allowed:	Engedélyezett módosítások:
-	Changes made since it was last saved will be lost.	A legutóbbi mentés óta végzett módosítások elvesznek.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Ezek a beállítások azt határozzák meg, hogyan néznek ki a raszteres effektusok exportáláskor, lapításkor és kibontáskor.
 	Channel	Csatorna
 	Channel 1	1. csatorna
@@ -4110,7 +4109,6 @@ mark-style	Japanese	Japán
 	Reverse the order	Fordított sorrend
 	Reverse Triangle	Fordított háromszög
 	Revert	Visszaállítás a mentett változatra
-	Revert to the saved version of “{name}”?	Visszaállítod ennek a mentett változatát: „{name}”?
 	Revolve angle	Forgatási szög
 	Revolve…	Forgatás tengely körül…
 	RGB	RGB

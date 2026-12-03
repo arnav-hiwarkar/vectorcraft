@@ -227,6 +227,7 @@ pub(crate) fn pump(app: &mut VectorcraftApp, ctx: &egui::Context) {
         super::custom_dictionary::pump,
         super::confirm::pump,
         super::confirm::pump_missing_font,
+        super::confirm::pump_revert,
         super::actions::pump,
         super::script_run::pump,
         super::color_picker::pump,

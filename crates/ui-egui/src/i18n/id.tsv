@@ -5205,7 +5205,6 @@ font-technology	Variable	Variabel
 	Sans Serif / Gothic	Sans Serif / Gothic
 	Script / Brush	Script / Brush
 	Serif / Mincho	Serif / Mincho
-	Changes made since it was last saved will be lost.	Perubahan yang dibuat sejak terakhir kali disimpan akan hilang.
 	Can't open “{name}”.	Tidak dapat membuka “{name}”.
 	Can't save “{name}”.	Tidak dapat menyimpan “{name}”.
 	Can't export “{name}”.	Tidak dapat mengekspor “{name}”.
@@ -5214,7 +5213,6 @@ font-technology	Variable	Variabel
 	Exporting {}	Mengekspor {}
 	Imported {what}: {}	Berhasil mengimpor {what}: {}
 	Installed plug-in {}	Berhasil memasang plug-in {}
-	Revert to the saved version of “{name}”?	Kembalikan ke versi tersimpan dari “{name}”?
 	Replace “{name}”, the file this document was opened from?	Ganti “{name}”, file asal dokumen ini?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Saat membukanya, VectorCraft meninggalkan bagian yang belum dapat dibacanya ({what}), sehingga mengganti file akan membuat bagian itu hilang permanen. Simpan dengan nama lain untuk mempertahankannya.
 	Saved {path}	Berhasil menyimpan {path}

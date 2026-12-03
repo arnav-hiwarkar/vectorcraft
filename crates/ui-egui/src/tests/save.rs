@@ -65,8 +65,8 @@ fn revert_asks_then_reloads_in_the_same_tab_keeping_every_zoom() {
     rect(&mut app);
     assert!(menus::enabled(&app, "file.revert"));
     let r = app.run("file.revert", json!({})).unwrap();
-    assert_eq!(r["pending"], confirm::KIND);
-    assert!(confirm::open_question(&app).is_some());
+    assert_eq!(r["pending"], confirm::REVERT);
+    assert_eq!(confirm::open_revert(&app), Some(app.session.documents()[0].uid));
     assert_eq!(objects(&app), 3, "nothing happens before OK");
     answer_top(&mut app, true);
     assert!(!app.any_dialog_open());
@@ -552,7 +552,7 @@ fn revert_confirmation_never_discards_another_drawings_changes() {
     }
     app.run("document.activate", json!({"index": 0})).unwrap();
     app.run("file.revert", json!({})).unwrap();
-    assert!(confirm::open_question(&app).unwrap().0.contains("first"));
+    assert_eq!(confirm::open_revert(&app), Some(app.session.documents()[0].uid), "the question is about the first drawing");
     app.run("document.activate", json!({"index": 1})).unwrap();
     let count = objects(&app);
     answer_top(&mut app, true);

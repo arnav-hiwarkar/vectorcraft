@@ -411,7 +411,6 @@ font-technology	Variable	Değişken
 	Change to Right-to-Left Layout	Sağdan Sola Düzene Geç
 	Changed since the last Refresh.	Son Yenilemeden bu yana değişti.
 	Changes allowed:	İzin verilen değişiklikler:
-	Changes made since it was last saved will be lost.	Son kaydedilmesinden bu yana yapılan değişiklikler kaybolacak.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Bu ayarların değiştirilmesi, dışa aktarıldığında, düzleştirildiğinde veya genişletildiğinde tarama efektlerinin nasıl görüneceğini değiştirir.
 	Channel	Kanal
 	Character	Karakter
@@ -3275,7 +3274,6 @@ digits	Malayalam	Malayalam
 	Reverse Path Direction On	Yol Yönünü Ters Çevirme Açık
 	Reverse Spine	Ters Omurga
 	Revert	Geri Döndür
-	Revert to the saved version of “{name}”?	“{name}”nin kayıtlı sürümüne dönülsün mü?
 	Replace “{name}”, the file this document was opened from?	Bu belgenin açıldığı dosya olan "{name}" değiştirilsin mi?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Bunu açmak, VectorCraft'ın henüz okuyamadığı şeyi ({what}) dışarıda bıraktı, bu nedenle onu değiştirmek onu tamamen kaybeder. Saklamak için başka bir adla kaydedin.
 	Revolve…	Eksen Etrafında Döndür…

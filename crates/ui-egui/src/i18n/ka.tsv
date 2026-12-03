@@ -6486,14 +6486,12 @@ font-technology	Variable	ცვლადი
 	Sans Serif / Gothic	Sans Serif / გროტესკი
 	Script / Brush	ხელნაწერი / ფუნჯი
 	Serif / Mincho	სერიფიანი / მინჩო
-	Changes made since it was last saved will be lost.	ბოლო შენახვის შემდეგ შეტანილი ცვლილებები დაიკარგება.
 	Can't open “{name}”.	„{name}“ ვერ გაიხსნა.
 	Downloaded {what}	ჩამოტვირთულია: {what}
 	Exported {what}	ექსპორტირებულია: {what}
 	Exporting {}	ექსპორტირდება: {}
 	Imported {what}: {}	იმპორტირებულია: {what}: {}
 	Installed plug-in {}	დაინსტალირდა პლაგინი {}
-	Revert to the saved version of “{name}”?	დაბრუნდეს „{name}“-ის შენახული ვერსია?
 	Replace “{name}”, the file this document was opened from?	ჩანაცვლდეს „{name}“, ფაილი, რომლიდანაც ეს დოკუმენტი გაიხსნა?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	გახსნისას გამოტოვდა ის, რისი წაკითხვაც VectorCraft-ს ჯერ არ შეუძლია ({what}), ამიტომ ჩანაცვლება მას სამუდამოდ დაკარგავს. შესანარჩუნებლად შეინახეთ სხვა სახელით.
 	Saved {path}	შენახულია: {path}

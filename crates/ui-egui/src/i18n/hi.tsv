@@ -1057,7 +1057,6 @@ arrowhead	Feather	पंख
 	Changed since the last check.	आखिरी चेक के बाद से बदल गया।
 	Changed since the last Refresh.	आखिरी रिफ्रेश के बाद से बदल गया।
 	Changes allowed:	परिवर्तन की अनुमति:
-	Changes made since it was last saved will be lost.	पिछली बार सेव करने के बाद किए गए बदलाव खो जाएँगे।
 	Changes the reference app's preferences	संदर्भ ऐप की वरीयताओं को बदलता है
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	ये सेटिंग्स बदलने से एक्सपोर्ट, फ़्लैटन या एक्सपैंड किए गए रास्टर इफ़ेक्ट्स का रूप बदलता है।
 	Channel	चैनल
@@ -4909,7 +4908,6 @@ arrowhead	Feather	पंख
 	Reverse Traps	रिवर्स ट्रैप
 	Reverse Triangle	रिवर्स त्रिभुज
 	Revert	मूल स्थिति में लाएँ
-	Revert to the saved version of “{name}”?	"{name}" के सेव किए गए संस्करण को उलट दें?
 	Revolve angle	कोण घूमना
 	Revolve…	रिवॉल्व…
 	RGB	RGB

@@ -429,7 +429,6 @@ font-technology	Variable	Variables
 	Change to Right-to-Left Layout	Passer à la disposition de droite à gauche
 	Changed since the last Refresh.	Modifié depuis la dernière actualisation.
 	Changes allowed:	Modifications autorisées :
-	Changes made since it was last saved will be lost.	Les modifications apportées depuis le dernier enregistrement seront perdues.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Modifier ces paramètres change l’apparence des effets pixellisés lors de l’exportation, de l’aplatissement ou de la décomposition.
 	Channel	Couche
 	Character	Caractère
@@ -3504,7 +3503,6 @@ digits	Malayalam	Malayalam
 	Reverse Path Direction On	Inversion du sens du tracé activée
 	Reverse Spine	Inverser la dorsale
 	Revert	Version précédente
-	Revert to the saved version of “{name}”?	Revenir à la version enregistrée de « {name} » ?
 	Replace “{name}”, the file this document was opened from?	Remplacer « {name} », le fichier à partir duquel ce document a été ouvert ?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Son ouverture a laissé de côté ce que VectorCraft ne sait pas encore lire ({what}) : le remplacer le perd définitivement. Enregistrez sous un autre nom pour le conserver.
 	“{name}” already exists. Replace it?	« {name} » existe déjà. Le remplacer ?

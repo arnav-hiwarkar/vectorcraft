@@ -1,10 +1,14 @@
 //! Questions and messages on the dialog host: a question answered with OK or Cancel, where OK runs
 //! a command ([`ask`]); a message with a Close button ([`tell`]); the question whether a save or
 //! export may replace files ([`ask_replace_files`]); the Type tool's missing-fonts question
-//! ([`ask_missing_font_edit`]). Both texts are shown as given: callers translate their template
-//! before filling in a name, so the name is never translated.
+//! ([`ask_missing_font_edit`]); File › Revert's question ([`ask_revert`]). Both texts are shown as
+//! given: callers translate their template before filling in a name, so the name is never
+//! translated.
 
-use craft::ui::dialog::{Alert, DialogHost, DialogId, DialogResult, HostedAlert, PromptChoice, StackDialog, StandardPrompt, StartupStage};
+use craft::quit::{CloseAnswer, CloseScope};
+use craft::ui::dialog::{
+    Alert, DialogHost, DialogId, DialogResult, HostedAlert, PromptChoice, StackDialog, StandardPrompt, StartupStage, UnsavedChangesDialog,
+};
 use egui::Context;
 use serde_json::{Value, json};
 use vectorcraft_engine::file_access::ScopeHandle;
@@ -24,6 +28,10 @@ pub const REPLACE_FILES: &str = "replaceFiles";
 /// The key of the question a click or double-click asks before it edits type set in fonts that
 /// aren't available ([`ask_missing_font_edit`]).
 pub const MISSING_FONT_EDIT: &str = vectorcraft_tools::text::MISSING_FONT_EDIT;
+
+/// The key of File › Revert's question ([`ask_revert`]), and what the reply of `file.revert` says is pending while it
+/// asks.
+pub const REVERT: &str = "revert";
 
 /// Writes the `StackDialog` impl of a wrapper around `$inner` that forwards everything to it and
 /// answers `$key` as its id and key. `StandardPrompt` derives its id from the kind of question and
@@ -86,7 +94,7 @@ pub(crate) use wrapped_dialog;
 pub(crate) struct Question(StandardPrompt);
 
 /// The tag of a confirmation ([`ask`]): the command OK runs, and the access it runs under.
-struct Asked {
+pub(crate) struct Asked {
     command: String,
     params: Value,
     /// The document that must still be active for a document-specific confirmation.
@@ -111,6 +119,11 @@ wrapped_dialog!(Message, HostedAlert, MESSAGE);
 /// The Type tool's question whether to edit type set in fonts that aren't available.
 pub(crate) struct MissingFontQuestion(StandardPrompt);
 wrapped_dialog!(MissingFontQuestion, StandardPrompt, MISSING_FONT_EDIT);
+
+/// File › Revert's question: the framework's unsaved-changes question in its Revert scope (Revert and Cancel). A type
+/// of its own, so a close's question never takes its answer; what Revert runs is [`VectorcraftApp::reverting`].
+pub(crate) struct RevertQuestion(UnsavedChangesDialog);
+wrapped_dialog!(RevertQuestion, UnsavedChangesDialog, REVERT);
 
 /// The question whether a save or export may replace files; its tag is a [`ReplaceFiles`].
 pub(crate) struct ReplaceFilesPrompt(StandardPrompt);
@@ -166,6 +179,23 @@ fn ask_for(app: &mut VectorcraftApp, document: Option<DocumentOwner>, message: &
     let asked = Asked { command: command.to_string(), params, document, scope: ScopeHandle::capture(), automated: app.automation_asked() };
     let prompt = prompt.button(PromptChoice::Proceed, tl!("OK")).button(PromptChoice::Cancel, tl!("Cancel")).tag(asked);
     dialogs.with(|host| host.open(Question(prompt)));
+}
+
+/// Ask whether to revert the active document, named `name`, to its saved version. Revert runs `file.revert` with
+/// `confirmed`, valid only while that document is active.
+pub(crate) fn ask_revert(app: &mut VectorcraftApp, name: String) -> Result<(), String> {
+    let document = app.session.active().map(|st| DocumentOwner { uid: st.uid, reverts: None }).ok_or("no document")?;
+    let dialogs = app.dialogs().ok_or("no window to ask in")?;
+    let params = json!({ "confirmed": true });
+    let scope = ScopeHandle::capture();
+    app.reverting = Some(Asked { command: "file.revert".into(), params, document: Some(document), scope, automated: app.automation_asked() });
+    let question = UnsavedChangesDialog::new(CloseScope::Revert, name).document_wording(true);
+    dialogs.with(|host| {
+        host.open(RevertQuestion(question));
+        // Replacing a question leaves its Cancel in the host; `reverting` already holds the new one's command.
+        let _ = host.take::<RevertQuestion>();
+    });
+    Ok(())
 }
 
 /// Tell the user `message` (with an optional `detail` line), both in the UI language, in a dialog
@@ -289,25 +319,47 @@ pub(crate) fn pump(app: &mut VectorcraftApp, _ctx: &Context) {
     };
     if let Some(DialogResult::Ok(mut answer)) = dialogs.with(|host| host.take::<Question>())
         && answer.choice == PromptChoice::Proceed
-        && let Some(Asked { command, params, document, scope, automated }) = answer.take_tag::<Asked>()
+        && let Some(asked) = answer.take_tag::<Asked>()
     {
-        let refusal = document.and_then(|owner| match app.session.active() {
-            Some(st) if st.uid == owner.uid => {
-                owner.reverts.filter(|reverts| *reverts != st.reverts).map(|_| tl!("The document was reverted. Reopen this dialog to continue."))
-            }
-            _ => Some(tl!("This dialog was opened in a different document.")),
-        });
-        if let Some(reason) = refusal {
-            app.status(reason);
-        } else if let Err(e) = scope.run(|| crate::file_asks::as_automated(app, automated, |app| app.run(&command, params))) {
-            app.status(e);
-        }
+        run_asked(app, asked);
     }
     // The host opens queued messages in `enqueue` order, so the one closed is the oldest.
     while dialogs.with(|host| host.take::<Message>()).is_some() {
         if !app.told.0.is_empty() {
             app.told.0.remove(0);
         }
+    }
+}
+
+/// Runs the command a question was answered for, under the access it was asked with, unless the document it was asked
+/// about is no longer the active one (or was reverted since).
+fn run_asked(app: &mut VectorcraftApp, Asked { command, params, document, scope, automated }: Asked) {
+    let refusal = document.and_then(|owner| match app.session.active() {
+        Some(st) if st.uid == owner.uid => {
+            owner.reverts.filter(|reverts| *reverts != st.reverts).map(|_| tl!("The document was reverted. Reopen this dialog to continue."))
+        }
+        _ => Some(tl!("This dialog was opened in a different document.")),
+    });
+    if let Some(reason) = refusal {
+        app.status(reason);
+    } else if let Err(e) = scope.run(|| crate::file_asks::as_automated(app, automated, |app| app.run(&command, params))) {
+        app.status(e);
+    }
+}
+
+/// Each frame: the answer to File › Revert's question. Revert (the question's Don't Save) reverts; Cancel and every
+/// other way it closed keep the changes.
+pub(crate) fn pump_revert(app: &mut VectorcraftApp, _ctx: &Context) {
+    let Some(dialogs) = app.dialogs() else {
+        return;
+    };
+    let Some(result) = dialogs.with(|host| host.take::<RevertQuestion>()) else {
+        return;
+    };
+    if let Some(asked) = app.reverting.take()
+        && matches!(result, DialogResult::Ok(answer) if answer.answer == CloseAnswer::DontSave)
+    {
+        run_asked(app, asked);
     }
 }
 
@@ -333,6 +385,13 @@ pub(crate) fn open_question(app: &VectorcraftApp) -> Option<(String, String, Str
         let asked = prompt.tag_as::<Asked>()?;
         Some((prompt.shown_message(&app.host), prompt.shown_paragraphs(&app.host).join("\n"), asked.command.clone()))
     })
+}
+
+/// The uid of the document File › Revert's open question asks about, if one is open.
+#[cfg(test)]
+pub(crate) fn open_revert(app: &VectorcraftApp) -> Option<u64> {
+    let open = app.dialogs()?.with(|host| host.is_open::<RevertQuestion>());
+    open.then(|| app.reverting.as_ref()?.document.as_ref().map(|owner| owner.uid)).flatten()
 }
 
 /// The message open now, if one is: its message and detail.

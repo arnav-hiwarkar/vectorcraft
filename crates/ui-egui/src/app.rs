@@ -251,6 +251,7 @@ impl VectorcraftApp {
             shortcut_overrides: Default::default(),
             told: Default::default(),
             missing_font_edit_token: None,
+            reverting: None,
             held: Default::default(),
             document_setup_source: None,
             edit_scopes: Default::default(),

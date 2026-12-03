@@ -499,7 +499,6 @@ font-technology	Variable	Biến thiên
 	Change to Right-to-Left Layout	Chuyển sang bố cục phải sang trái
 	Changed since the last Refresh.	Đã thay đổi kể từ lần làm mới cuối.
 	Changes allowed:	Thay đổi cho phép:
-	Changes made since it was last saved will be lost.	Các thay đổi kể từ lần lưu cuối sẽ bị mất.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Thay đổi các cài đặt này sẽ ảnh hưởng đến diện mạo hiệu ứng raster khi xuất, làm phẳng hoặc mở rộng.
 	Channel	Kênh
 	Channel 1	Kênh 1
@@ -3881,7 +3880,6 @@ mark-style	Japanese	Kiểu Nhật
 	Reverse Spine	Đảo ngược trục
 	Reverse the order	Đảo ngược thứ tự
 	Revert	Hoàn về
-	Revert to the saved version of “{name}”?	Hoàn về phiên bản đã lưu của “{name}”?
 	Revolve angle	Góc xoay
 	Revolve…	Xoay tròn…
 	RGB Color	Màu RGB

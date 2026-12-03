@@ -563,7 +563,6 @@
 	Changed since the last Refresh.	છેલ્લા રિફ્રેશ પછી બદલાયું.
 	Changed since the last check.	છેલ્લી તપાસ પછી બદલાયું.
 	Changes allowed:	મંજૂર બદલાવ:
-	Changes made since it was last saved will be lost.	છેલ્લે સાચવ્યા પછી કરેલા બદલાવ ગુમ થશે.
 	Changes the reference app's preferences	સંદર્ભ એપની પસંદગીઓ બદલે છે
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	આ સેટિંગ્સ બદલવાથી નિકાસ, ફ્લેટન કે વિસ્તૃત કરતી વખતે રાસ્ટર અસરો કેવી દેખાય છે તે બદલાય છે.
 	Channel	ચેનલ
@@ -3569,7 +3568,6 @@ arrowhead	Feather	પીંછું
 	Reverse Spine	સ્પાઇન ઊલટાવો
 	Reverse the order	ક્રમ ઊલટાવો
 	Revert	મૂળ સ્થિતિમાં લાવો
-	Revert to the saved version of “{name}”?	“{name}”નું સાચવેલું સંસ્કરણ પાછું લાવીએ?
 	Revolve	રિવોલ્વ
 	Revolve angle	રિવોલ્વ ખૂણો
 	Revolve…	રિવોલ્વ…

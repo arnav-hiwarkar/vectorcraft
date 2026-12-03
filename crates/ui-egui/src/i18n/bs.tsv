@@ -4670,7 +4670,6 @@ font-technology	Variable	Varijabilni
 	Sans Serif / Gothic	Bez serifa / gotika
 	Script / Brush	Rukopisno / četkica
 	Serif / Mincho	Serif / Mincho
-	Changes made since it was last saved will be lost.	Promjene napravljene od posljednjeg čuvanja bit će izgubljene.
 	Can't open “{name}”.	Nije moguće otvoriti „{name}”.
 	Can't save “{name}”.	Nije moguće sačuvati „{name}”.
 	Can't export “{name}”.	Nije moguće izvesti „{name}”.
@@ -4679,7 +4678,6 @@ font-technology	Variable	Varijabilni
 	Exporting {}	Izvoz {}
 	Imported {what}: {}	Uvezeno {what}: {}
 	Installed plug-in {}	Instaliran dodatak {}
-	Revert to the saved version of “{name}”?	Vratiti na sačuvanu verziju dokumenta „{name}”?
 	Replace “{name}”, the file this document was opened from?	Zamijeniti „{name}”, datoteku iz koje je ovaj dokument otvoren?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Pri otvaranju izostavljeno je ono što VectorCraft još ne može pročitati ({what}), pa se zamjenom to trajno gubi. Sačuvajte pod drugim nazivom da to zadržite.
 	“{name}” already exists. Replace it?	„{name}” već postoji. Zamijeniti?

@@ -137,7 +137,8 @@ fn show_question(app: &mut VectorcraftApp, guard: &CloseGuard<u64>, uid: u64) ->
     // PLAN: assumed `VectorcraftApp::dialogs() -> Option<handle>` whose `with(|host: &mut DialogHost| ..)` runs on the host (wg.S1).
     let dialogs = app.dialogs().ok_or("no window")?;
     dialogs.with(|h| {
-        h.open(UnsavedChangesDialog::new(scope, name).remaining(remaining));
+        // Document wording: Save, Don't Save and Cancel (never Yes and No) in the platform's dialog order, as every Craft app asks.
+        h.open(UnsavedChangesDialog::new(scope, name).document_wording(true).remaining(remaining));
     });
     Ok(())
 }
@@ -526,5 +527,52 @@ mod tests {
         app.run("file.save", json!({"path": "/docs/saved.vectorcraft"})).unwrap();
         assert_eq!(quit(&mut app), json!({"ok": true, "result": null}));
         assert_eq!(app.ui.status, "quit");
+    }
+
+    /// The buttons of the open question as drawn on `os`, left to right.
+    fn buttons_left_to_right(app: &mut VectorcraftApp, ctx: &egui::Context, os: craft::host::target::Os) -> Vec<String> {
+        use egui::accesskit::Role;
+        craft::ui::testing::windows::set_os(ctx, os);
+        ctx.enable_accesskit();
+        let screen_rect = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 800.0)));
+        let mut nodes = Vec::new();
+        // The first pass lays the question out, the second reports it to the access tree.
+        for _ in 0..2 {
+            let out = crate::testing::part_frame(app, ctx, egui::RawInput { screen_rect, ..Default::default() }, |app, ui| {
+                if let Some(dialogs) = app.dialogs() {
+                    dialogs.with(|host| host.run(ui));
+                }
+            });
+            nodes = out.platform_output.accesskit_update.map(|u| u.nodes).unwrap_or_default();
+        }
+        let mut buttons: Vec<(f64, String)> = nodes
+            .iter()
+            .map(|(_, n)| n)
+            .filter(|n| n.role() == Role::Button)
+            .filter_map(|n| Some((n.bounds()?.x0, n.label()?.to_string())))
+            .filter(|(_, label)| ["Save", "Don't Save", "Cancel", "Yes", "No"].contains(&label.as_str()))
+            .collect();
+        buttons.sort_by(|a, b| a.0.total_cmp(&b.0));
+        buttons.into_iter().map(|(_, label)| label).collect()
+    }
+
+    /// Closing and quitting ask Save, Don't Save and Cancel in the platform's dialog order, as every Craft app asks,
+    /// so the same click never discards in one app and saves in another.
+    #[test]
+    fn the_question_names_the_actions_in_the_platform_order() {
+        use craft::host::target::Os;
+        crate::i18n::set_current(crate::i18n::Lang::EN);
+        for os in [Os::Windows, Os::Linux, Os::Mac] {
+            // Save, Don't Save and Cancel on every OS (never Yes and No), in the order every Craft dialog uses there.
+            let order = if os == Os::Windows { ["Save", "Don't Save", "Cancel"] } else { ["Don't Save", "Cancel", "Save"] };
+            for then in ["close", "quit"] {
+                let mut app = app();
+                new_doc(&mut app, true);
+                let ctx = ready_for_test(&mut app);
+                let r = if then == "close" { close(&mut app, 0) } else { close_all(&mut app, then) };
+                assert_eq!(r.unwrap(), json!({ "pending": KIND }));
+                assert_eq!(buttons_left_to_right(&mut app, &ctx, os), order, "{os:?} {then}");
+            }
+        }
     }
 }

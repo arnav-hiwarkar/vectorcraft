@@ -4689,7 +4689,6 @@ font-technology	Variable	Muuttuvat
 	Sans Serif / Gothic	Groteski / Gothic
 	Script / Brush	Käsialat / sivellin
 	Serif / Mincho	Antiikva / Mincho
-	Changes made since it was last saved will be lost.	Viimeisen tallennuksen jälkeen tehdyt muutokset menetetään.
 	Can't open “{name}”.	Kohdetta ”{name}” ei voi avata.
 	Can't save “{name}”.	Kohdetta ”{name}” ei voi tallentaa.
 	Can't export “{name}”.	Kohdetta ”{name}” ei voi viedä.
@@ -4698,7 +4697,6 @@ font-technology	Variable	Muuttuvat
 	Exporting {}	Viedään {}
 	Imported {what}: {}	Tuotu {what}: {}
 	Installed plug-in {}	Asennettu laajennus {}
-	Revert to the saved version of “{name}”?	Palautetaanko tiedoston ”{name}” tallennettu versio?
 	Replace “{name}”, the file this document was opened from?	Korvataanko ”{name}”, tiedosto, josta tämä asiakirja avattiin?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Avattaessa jätettiin pois se, mitä VectorCraft ei vielä osaa lukea ({what}), joten korvaaminen hävittää sen pysyvästi. Säilytä se tallentamalla toisella nimellä.
 	“{name}” already exists. Replace it?	”{name}” on jo olemassa. Korvataanko se?

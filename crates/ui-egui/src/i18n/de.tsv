@@ -405,7 +405,6 @@ font-technology	Variable	Variabel
 	Change to Right-to-Left Layout	In Layout von rechts nach links ändern
 	Changed since the last Refresh.	Seit der letzten Aktualisierung geändert.
 	Changes allowed:	Zulässige Änderungen:
-	Changes made since it was last saved will be lost.	Seit dem letzten Speichern vorgenommene Änderungen gehen verloren.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Eine Änderung dieser Einstellungen ändert das Aussehen von Rastereffekten beim Exportieren, Reduzieren oder Umwandeln.
 	Channel	Kanal
 	Character	Zeichen
@@ -3483,7 +3482,6 @@ digits	Malayalam	Malayalam
 	Reverse Path Direction On	Pfadrichtung umkehren: ein
 	Reverse Spine	Achse umkehren
 	Revert	Zurück zur letzten Version
-	Revert to the saved version of “{name}”?	Zur gespeicherten Version von „{name}“ zurückkehren?
 	Replace “{name}”, the file this document was opened from?	„{name}“ ersetzen, die Datei, aus der dieses Dokument geöffnet wurde?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Beim Öffnen wurde ausgelassen, was VectorCraft noch nicht lesen kann ({what}); beim Ersetzen geht das endgültig verloren. Speichern Sie unter einem anderen Namen, um es zu behalten.
 	“{name}” already exists. Replace it?	„{name}“ ist bereits vorhanden. Ersetzen?

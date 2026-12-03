@@ -1346,7 +1346,6 @@ antiAlias	Sharp	날카롭게
 	Change to Right-to-Left Layout	오른쪽에서 왼쪽 레이아웃으로 변경
 	Changed since the last Refresh.	마지막 새로 고침 이후 변경되었습니다.
 	Changes allowed:	허용되는 변경:
-	Changes made since it was last saved will be lost.	마지막으로 저장한 이후의 변경 사항은 사라집니다.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	이 설정을 바꾸면 내보내기, 병합, 확장 시 래스터 효과의 모양이 달라집니다.
 	Channel	채널
 	Character / Paragraph	문자 / 단락
@@ -3505,7 +3504,6 @@ mark-style	Japanese	일본식
 	Reverse Order	순서 반전
 	Reverse Path Direction Off	패스 방향 반전 끄기
 	Reverse Path Direction On	패스 방향 반전 켜기
-	Revert to the saved version of “{name}”?	“{name}”을(를) 저장된 버전으로 되돌리시겠습니까?
 	Replace “{name}”, the file this document was opened from?	이 문서를 연 원본 파일 “{name}”을(를) 바꾸시겠습니까?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	파일을 열 때 VectorCraft가 아직 읽지 못하는 내용({what})이 제외되어, 덮어쓰면 해당 내용이 영구적으로 사라집니다. 보존하려면 다른 이름으로 저장하세요.
 	“{name}” already exists. Replace it?	“{name}”이(가) 이미 있습니다. 바꾸시겠습니까?

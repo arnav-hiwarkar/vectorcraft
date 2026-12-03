@@ -424,7 +424,6 @@ font-technology	Variable	Варіативні
 	Change to Right-to-Left Layout	Переключити на макет праворуч наліво
 	Changed since the last Refresh.	Змінено з моменту останнього оновлення.
 	Changes allowed:	Дозволені зміни:
-	Changes made since it was last saved will be lost.	Зміни, зроблені після останнього збереження, будуть втрачені.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Зміна цих параметрів впливає на вигляд растрових ефектів під час експорту, об’єднання або розбирання.
 	Channel	Канал
 	Character	Символ
@@ -3560,7 +3559,6 @@ digits	Malayalam	Малаялам
 	Reverse Path Direction On	Зміна напряму контуру увімкнена
 	Reverse Spine	Змінити напрям осі
 	Revert	Повернути
-	Revert to the saved version of “{name}”?	Повернутися до збереженої версії «{name}»?
 	Replace “{name}”, the file this document was opened from?	Замінити «{name}» — файл, з якого відкрито цей документ?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	При відкритті було пропущено те, що VectorCraft поки що не вміє читати ({what}), тому заміна файлу втратить це назавжди. Щоб зберегти це, збережіть документ під іншим ім’ям.
 	“{name}” already exists. Replace it?	«{name}» уже існує. Замінити?

@@ -3272,7 +3272,6 @@ theme	Appearance	Εμφάνιση
 	Built-in presets are read-only: New… starts an editable copy.	Οι ενσωματωμένες προεπιλογές είναι μόνο για ανάγνωση: το Νέο… δημιουργεί επεξεργάσιμο αντίγραφο.
 	Built-in presets don't change: New makes a copy you can edit.	Οι ενσωματωμένες προεπιλογές δεν τροποποιούνται: το Νέο δημιουργεί αντίγραφο για επεξεργασία.
 	Built-in presets don't change: New… starts an editable copy.	Οι ενσωματωμένες προεπιλογές δεν τροποποιούνται: το Νέο… δημιουργεί επεξεργάσιμο αντίγραφο.
-	Changes made since it was last saved will be lost.	Οι αλλαγές μετά την τελευταία αποθήκευση θα χαθούν.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Η αλλαγή αυτών των ρυθμίσεων επηρεάζει την εμφάνιση των εφέ ράστερ κατά την εξαγωγή, την ισοπέδωση ή την ανάπτυξη.
 	Needs the script language's own objects or directives	Απαιτεί ειδικά αντικείμενα ή οδηγίες της γλώσσας σεναρίων
 	Compiled script: ask its author for the .jsx file	Μεταγλωττισμένο σενάριο: ζητήστε από τον δημιουργό το αρχείο .jsx
@@ -4347,7 +4346,6 @@ digits	Malayalam	Μαλαγιάλαμ
 	Reverse Path Direction Off	Αντιστροφή κατεύθυνσης διαδρομής ανενεργή
 	Reverse Path Direction On	Αντιστροφή κατεύθυνσης διαδρομής ενεργή
 	Reverse Spine	Αντιστροφή κεντρικής καμπύλης
-	Revert to the saved version of “{name}”?	Επαναφορά στην αποθηκευμένη έκδοση του «{name}»;
 	Replace “{name}”, the file this document was opened from?	Να αντικατασταθεί το «{name}», το αρχικό αρχείο του εγγράφου;
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Κατά το άνοιγμα παραλείφθηκαν στοιχεία που το VectorCraft δεν μπορεί ακόμη να διαβάσει ({what}). Αν αντικαταστήσετε το αρχείο, θα χαθούν οριστικά. Αποθηκεύστε με άλλο όνομα για να τα διατηρήσετε.
 	“{name}” already exists. Replace it?	Το «{name}» υπάρχει ήδη. Να αντικατασταθεί;

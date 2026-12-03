@@ -428,7 +428,6 @@ font-technology	Variable	Variables
 	Change to Right-to-Left Layout	Cambiar a diseño de derecha a izquierda
 	Changed since the last Refresh.	Cambió desde la última actualización.
 	Changes allowed:	Cambios permitidos:
-	Changes made since it was last saved will be lost.	Se perderán los cambios hechos desde la última vez que se guardó.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Cambiar estos ajustes modifica el aspecto de los efectos ráster al exportar, acoplar o expandir.
 	Channel	Canal
 	Character	Carácter
@@ -3516,7 +3515,6 @@ digits	Malayalam	Malayálam
 	Reverse Path Direction On	Invertir dirección del trazado activado
 	Reverse Spine	Invertir eje
 	Revert	Revertir
-	Revert to the saved version of “{name}”?	¿Revertir a la versión guardada de “{name}”?
 	Replace “{name}”, the file this document was opened from?	¿Reemplazar “{name}”, el archivo desde el que se abrió este documento?
 	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Al abrirlo quedó fuera lo que VectorCraft aún no puede leer ({what}), así que reemplazarlo lo pierde para siempre. Guárdelo con otro nombre para conservarlo.
 	“{name}” already exists. Replace it?	“{name}” ya existe. ¿Reemplazarlo?

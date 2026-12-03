@@ -274,6 +274,8 @@ pub struct VectorcraftApp {
     pub(crate) told: dialogs::host::Told,
     /// The Type tool's pending edit, kept even when the dialog closes without a prompt answer.
     pub(crate) missing_font_edit_token: Option<u64>,
+    /// What File › Revert's open question runs when it is answered Revert ([`dialogs::confirm::ask_revert`]).
+    pub(crate) reverting: Option<dialogs::confirm::Asked>,
     /// The hosted dialogs whose OK the app answers, one record each.
     pub(crate) held: dialogs::host::Held,
     /// The document whose settings the open Document Setup dialog edits.
